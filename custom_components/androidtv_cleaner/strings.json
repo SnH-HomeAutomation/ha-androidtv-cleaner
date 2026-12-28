@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add an Android TV",
+        "description": "Turn on Network debugging (or ADB debugging / Wireless debugging) in the TV's Developer options first -- Settings > Device Preferences > About > tap Build 7 times, then Developer options > Network debugging.",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach that TV. Check the IP address and that Network debugging is turned on."
+    },
+    "abort": {
+      "already_configured": "This TV is already set up."
+    }
+  }
+}

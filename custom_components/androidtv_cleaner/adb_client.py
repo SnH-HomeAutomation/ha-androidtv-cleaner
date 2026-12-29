@@ -86,7 +86,7 @@ class AndroidTvAdbClient:
             "cmd package query-activities --brief -a android.intent.action.MAIN "
             "-c android.intent.category.HOME"
         )
-        launcher_pkgs = {line.split("/")[0] for line in launcher_out.splitlines() if "/" in line}
+        launcher_pkgs = {line.strip().split("/")[0] for line in launcher_out.splitlines() if "/" in line}
         apps = []
         for pkg in sorted(enabled | disabled):
             apps.append(AppInfo(package=pkg, enabled=pkg in enabled, is_launcher=pkg in launcher_pkgs))

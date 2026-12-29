@@ -46,3 +46,17 @@ KNOWN_STOCK_LAUNCHERS = [
     "com.mitv.tvhome",
     "com.droidlogic.mboxlauncher",
 ]
+
+# CleanMyTV Home (github.com/wingedpanther/cleanmytv, MIT) -- a free, separate open-source
+# launcher. If it's installed, it exposes its own look/theme settings through a content
+# provider at this URI, which is what the optional theme controls (select.py) talk to. Nothing
+# about this is specific to any one person's TV -- anyone can install that launcher themselves
+# and get the same controls.
+CLEANMYTV_HOME_PACKAGE = "io.github.wingedpanther.cleanmytv.home"
+CLEANMYTV_HOME_CONFIG_URI = f"content://{CLEANMYTV_HOME_PACKAGE}.config"
+
+# The subset of CleanMyTV Home's own settings this integration exposes as selectable options.
+# Values and meaning straight from that project's own HomeConfig type.
+CLEANMYTV_ICON_STYLES = ["banner", "colour", "mono", "duo"]
+CLEANMYTV_TILE_SHAPES = ["wide", "square", "squircle", "round"]
+CLEANMYTV_FONTS = ["default", "condensed", "serif", "casual"]

@@ -14,7 +14,7 @@ from .adb_client import AndroidTvAdbClient
 from .const import DOMAIN
 from .coordinator import AndroidTvCoordinator
 
-PLATFORMS = [Platform.SWITCH, Platform.BUTTON, Platform.SENSOR]
+PLATFORMS = [Platform.SWITCH, Platform.BUTTON, Platform.SENSOR, Platform.SELECT, Platform.TEXT]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

@@ -10,7 +10,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from datetime import timedelta
 
 from .adb_client import AndroidTvAdbClient, AppInfo
-from .const import DOMAIN
+from .const import CLEANMYTV_HOME_PACKAGE, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -23,6 +23,9 @@ class AndroidTvData:
     manufacturer: str
     current_launcher: str | None
     apps: list[AppInfo]
+    # None when CleanMyTV Home isn't installed at all; an empty dict if it's installed but didn't
+    # answer (e.g. mid-update); otherwise its real current settings.
+    cleanmytv_theme: dict | None = None
 
 
 class AndroidTvCoordinator(DataUpdateCoordinator[AndroidTvData]):
@@ -41,4 +44,15 @@ class AndroidTvCoordinator(DataUpdateCoordinator[AndroidTvData]):
             apps = await self.client.list_apps()
         except Exception as err:  # noqa: BLE001 -- adb-shell raises several distinct exception types
             raise UpdateFailed(f"Could not reach the TV: {err}") from err
-        return AndroidTvData(model=model, manufacturer=manufacturer, current_launcher=launcher, apps=apps)
+
+        theme = None
+        if any(a.package == CLEANMYTV_HOME_PACKAGE for a in apps):
+            try:
+                theme = await self.client.get_cleanmytv_theme() or {}
+            except Exception:  # noqa: BLE001 -- optional feature, never fail setup over it
+                _LOGGER.debug("CleanMyTV Home is installed but didn't answer its config provider")
+                theme = {}
+
+        return AndroidTvData(
+            model=model, manufacturer=manufacturer, current_launcher=launcher, apps=apps, cleanmytv_theme=theme
+        )

@@ -61,3 +61,15 @@ same validated safety approach.
 ## License
 
 MIT
+
+## Optional: theme controls (if you also use CleanMyTV Home)
+
+If the TV also has [CleanMyTV Home](https://github.com/wingedpanther/cleanmytv) installed as its
+launcher (a free, separate open-source project -- debloats and gives the TV a cleaner home
+screen), three extra dropdowns and a color field appear automatically: icon style, tile shape,
+font, and accent color. These talk directly to that launcher's own settings, so changes apply
+live -- no reinstalling anything.
+
+This isn't a generic "reskin any launcher" feature; it only works with that specific launcher,
+since the actual look is its own code. Nothing else changes if you don't have it installed --
+you just won't see those extra controls.

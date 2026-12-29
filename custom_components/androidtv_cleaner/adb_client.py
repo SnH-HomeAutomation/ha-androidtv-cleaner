@@ -6,6 +6,8 @@ there's nothing new to trust here.
 """
 from __future__ import annotations
 
+import base64
+import json
 import logging
 import re
 from dataclasses import dataclass
@@ -13,6 +15,8 @@ from dataclasses import dataclass
 from adb_shell.adb_device_async import AdbDeviceTcpAsync
 from adb_shell.auth.keygen import keygen
 from adb_shell.auth.sign_pythonrsa import PythonRSASigner
+
+from .const import CLEANMYTV_HOME_CONFIG_URI
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -106,3 +110,32 @@ class AndroidTvAdbClient:
         lines = [l.strip() for l in out.splitlines() if "/" in l]
         component = lines[-1] if lines else f"{package}/{activity}"
         await self.shell(f"cmd package set-home-activity --user 0 {component}")
+
+    # ---- CleanMyTV Home theme controls (optional -- only meaningful if that specific launcher
+    # is installed; see const.CLEANMYTV_HOME_PACKAGE) -----------------------------------------
+
+    @staticmethod
+    def _parse_content_call_json(raw: str) -> dict | None:
+        """`content call` prints `Result: Bundle[{config=<json>}]` -- pull just the JSON back
+        out of that wrapper. Returns None if the launcher isn't there to answer at all."""
+        prefix = "config="
+        idx = raw.find(prefix)
+        if idx == -1:
+            return None
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(raw, idx + len(prefix))
+        except ValueError:
+            return None
+        return obj
+
+    async def get_cleanmytv_theme(self) -> dict | None:
+        """The launcher's full current settings, or None if it's not installed/not answering."""
+        raw = await self.shell(f"content call --uri {CLEANMYTV_HOME_CONFIG_URI} --method get")
+        return self._parse_content_call_json(raw)
+
+    async def set_cleanmytv_theme(self, changes: dict) -> dict | None:
+        """Pushes just the changed keys -- the launcher merges them into its existing settings,
+        same as the real desktop app does; nothing else about the TV's layout is touched."""
+        payload = base64.b64encode(json.dumps(changes).encode()).decode()
+        raw = await self.shell(f"content call --uri {CLEANMYTV_HOME_CONFIG_URI} --method set64 --arg {payload}")
+        return self._parse_content_call_json(raw)

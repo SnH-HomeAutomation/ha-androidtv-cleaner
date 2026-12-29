@@ -22,13 +22,26 @@ Network (ADB) debugging turned on once in the TV's own Developer options.
    Developer options, then Developer options → turn on **Network debugging** (sometimes called
    ADB debugging or Wireless debugging).
 2. Find the TV's IP address (same screen, or your router's device list).
-3. In Home Assistant: Settings → Devices & Services → Add Integration → **Android TV Cleaner** →
-   enter the IP.
-4. The first time you connect, the TV may show an on-screen prompt asking to trust this
-   computer's ADB key -- accept it with the TV remote.
+3. In Home Assistant: Settings → Devices & Services → Add Integration → search **Android TV
+   Cleaner**.
 
-That's it -- switches and buttons appear automatically for whatever's actually installed on your
-TV, no manual configuration needed.
+   <img src="docs/screenshots/1-search.png" width="500" alt="Searching for Android TV Cleaner in Home Assistant's Add Integration dialog">
+
+4. Fill in the TV's IP address (port defaults to 5555, the standard ADB port) and give it a name.
+
+   <img src="docs/screenshots/2-setup-form.png" width="500" alt="The Android TV Cleaner setup form">
+   <img src="docs/screenshots/3-filled-form.png" width="500" alt="The setup form filled in with a TV's IP address">
+
+5. The first time you connect, the TV may show an on-screen prompt asking to trust this
+   computer's ADB key -- accept it with the TV remote. Home Assistant will confirm the device
+   and let you assign it to a room.
+
+   <img src="docs/screenshots/4-name-and-assign.png" width="500" alt="Confirming the discovered device and assigning it to an area">
+
+6. Done -- switches and buttons appear automatically for whatever's actually installed on your
+   TV, no manual configuration needed.
+
+   <img src="docs/screenshots/5-device-entities.png" width="500" alt="The resulting device page, with a toggle switch for every installed app and a button to set the home launcher">
 
 ## Is this safe?
 

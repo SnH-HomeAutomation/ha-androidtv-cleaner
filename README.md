@@ -50,18 +50,6 @@ Yes, with the caveat that any app toggle only ever *disables* (reversible any ti
 itself is the same feature Android's own developers intend for exactly this kind of control --
 just turn it back off in Developer options if you'd rather not leave it on permanently.
 
-## Credits
-
-The debloat safety logic is adapted, with credit, from
-[cleanyourtv](https://github.com/Gathin23/cleanyourtv) (MIT licensed) -- a desktop tool with the
-same goal, covering hundreds of real TV models' own known-safe lists. This integration doesn't
-depend on that project directly; it's a from-scratch Home Assistant integration that reuses the
-same validated safety approach.
-
-## License
-
-MIT
-
 ## Optional: theme controls (if you also use CleanMyTV Home)
 
 If the TV also has [CleanMyTV Home](https://github.com/wingedpanther/cleanmytv) installed as its
@@ -73,3 +61,15 @@ live -- no reinstalling anything.
 This isn't a generic "reskin any launcher" feature; it only works with that specific launcher,
 since the actual look is its own code. Nothing else changes if you don't have it installed --
 you just won't see those extra controls.
+
+## Credits
+
+The debloat safety logic is adapted, with credit, from
+[cleanyourtv](https://github.com/Gathin23/cleanyourtv) (MIT licensed) -- a desktop tool with the
+same goal, covering hundreds of real TV models' own known-safe lists. This integration doesn't
+depend on that project directly; it's a from-scratch Home Assistant integration that reuses the
+same validated safety approach.
+
+## License
+
+MIT

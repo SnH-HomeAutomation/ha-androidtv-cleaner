@@ -50,17 +50,51 @@ Yes, with the caveat that any app toggle only ever *disables* (reversible any ti
 itself is the same feature Android's own developers intend for exactly this kind of control --
 just turn it back off in Developer options if you'd rather not leave it on permanently.
 
-## Optional: theme controls (if you also use CleanMyTV Home)
+## Optional: theme controls
 
-If the TV also has [CleanMyTV Home](https://github.com/wingedpanther/cleanmytv) installed as its
-launcher (a free, separate open-source project -- debloats and gives the TV a cleaner home
-screen), three extra dropdowns and a color field appear automatically: icon style, tile shape,
-font, and accent color. These talk directly to that launcher's own settings, so changes apply
-live -- no reinstalling anything.
+Beyond debloating, you can also control what the TV's home screen actually *looks* like --
+icon style, tile shape, font, and accent color -- right from Home Assistant. This piece only
+works with one specific launcher, **[CleanMyTV Home](https://github.com/wingedpanther/cleanmytv)**
+(a free, separate open-source project, not part of this integration). You have to install that
+yourself first; this integration doesn't do it for you, and it's entirely optional -- skip this
+whole section if you just want the debloat/launcher-switching features above.
 
-This isn't a generic "reskin any launcher" feature; it only works with that specific launcher,
-since the actual look is its own code. Nothing else changes if you don't have it installed --
-you just won't see those extra controls.
+### Installing CleanMyTV Home on the TV
+
+Pick whichever is easiest for you:
+
+- **Easiest: the desktop app.** Download [CleanMyTV](https://github.com/wingedpanther/cleanmytv/releases/latest)
+  for Windows, Mac, or Linux, run it, point it at your TV's IP (same Network debugging you
+  already turned on for this integration) -- it installs the launcher and sets it as home for
+  you, no manual steps.
+- **No desktop app handy: sideload the APK directly.** The same release page has a plain
+  `CleanMyTV-Home-*.apk` file. Install it any way you'd sideload any Android app -- `adb install`
+  from a computer, or a sideloading app on the TV itself (e.g. "Downloader"). You'll then need to
+  set it as the TV's home screen yourself: this integration's own "Set home" button (shown
+  further up) does exactly that once the app shows up in its switch list.
+
+### Using the theme controls
+
+Once CleanMyTV Home is installed and set as home, go back to the device page for your TV in
+Home Assistant (Settings → Devices & Services → Android TV Cleaner → your TV) and reload the
+integration (⋮ menu → Reload) so it picks up the new app. Four new controls appear automatically
+in the Controls panel, right alongside the debloat switches:
+
+<img src="docs/screenshots/6-theme-controls.png" width="500" alt="Accent color, Font, and Icon style controls shown alongside the app toggle switches">
+
+- **Accent color** -- type any `#RRGGBB` hex color; the launcher recolors its focus highlight,
+  icons, and clock to match, instantly.
+- **Font** -- a dropdown: default, condensed, serif, or casual.
+- **Icon style** -- a dropdown: banner (each app's own art), colour, mono (one flat color,
+  tinted to your accent), or duo (two-tone).
+- **Tile shape** -- a dropdown further down the same panel: wide, square, squircle, or round.
+
+<img src="docs/screenshots/7-theme-controls-full.png" width="500" alt="Font, Icon style, and Tile shape dropdowns together">
+
+Change any of them and the TV updates live within a second or two -- no reinstalling, no
+restarting the launcher. Since these are just regular Home Assistant entities, you can also
+drive them from automations or scripts -- for example, switching to a different accent color at
+night, or on a schedule.
 
 ## Credits
 
